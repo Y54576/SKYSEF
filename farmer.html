@@ -628,7 +628,7 @@ input, textarea { width: 100%; padding: 12px; border: 2px solid #eee; border-rad
 #viewFarmer.home-v2 .hb-bigbtn {
   height:clamp(36px,4.6dvh,41px);
   min-height:36px;
-  font-size:clamp(12px,3.4vw,14px);
+  font-size:clamp(11px,3.2vw,14px);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -4078,7 +4078,11 @@ html:has(#viewFarmer.active),body:has(#viewFarmer.active){height:auto;overflow:v
 #viewFarmer.home-v2 .hero-banner{height:clamp(158px,49vw,310px);margin:0;width:100%;position:relative}
 #viewFarmer .farm-welcome{position:absolute;top:41%;left:6%;display:flex;align-items:center;gap:4px;max-width:90%;font-size:clamp(20px,5.5vw,28px);color:#194d35;text-shadow:0 1px 5px white,0 0 12px white}
 .farm-welcome strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.farm-welcome svg{width:44px;flex:none}
+#viewFarmer .farm-welcome{inset:0;max-width:none;pointer-events:none}
+.farm-welcome strong{margin-left:6%;max-width:58%;font-size:clamp(17px,5vw,28px)}
+.farm-welcome img{position:absolute;bottom:-9%;right:5%;height:80%;width:auto}
+#viewFarmer .hero-topbar{position:relative;z-index:2}
+.fieldbook .measure img{width:25px;height:26px;object-fit:contain;display:block;margin:0 auto 3px}
 #viewFarmer .fieldbook{position:relative;background:linear-gradient(#fffef7,#f9f9ef);border-radius:34px 34px 0 0;padding:12px clamp(18px,5.6vw,40px) 0;color:#204a36;font-size:14px}
 #viewFarmer .fieldbook :is(div,span){color:inherit}
 #viewFarmer .fieldbook button{font:inherit;font-weight:650;background:none;border:0;color:#37684c;padding:0;min-height:44px;cursor:pointer;touch-action:manipulation}
@@ -4090,17 +4094,18 @@ html:has(#viewFarmer.active),body:has(#viewFarmer.active){height:auto;overflow:v
 .fieldbook dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:17px 0;text-align:center}
 .fieldbook dd{margin:4px 0 0;font-size:clamp(16px,4.5vw,20px);font-weight:750;overflow-wrap:anywhere}
 .fieldbook button svg{width:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#viewFarmer .fieldbook .write-log{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;height:49px;border-radius:25px;background:#2c8450;color:white;font-size:17px;box-shadow:inset 0 -3px #216a40}
+#viewFarmer .fieldbook .write-log{display:block;width:min(100%,340px);margin:auto}
+.write-log img{width:100%;display:block}
 .tools-row{display:flex;margin:18px -8px;justify-content:space-around}
-#viewFarmer .tools-row button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(12px,3.4vw,14px);flex:1}
-.tools-row svg{width:26px}
+#viewFarmer .tools-row button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(11px,3.2vw,14px);flex:1}
+.tools-row img{width:50px;height:50px;object-fit:cover;border-radius:50%}
 .daily-path{border-top:1px solid #dae4d4;padding:8px 0 18px}
 .path-row{margin:3px 0 7px}
 .path-row progress{appearance:none;flex:1;min-width:0;height:10px;border:none;border-radius:8px;overflow:hidden;background:#e1ecd9;accent-color:#6ab356}
 .path-row progress::-webkit-progress-bar{background:#e1ecd9}
 .path-row progress::-webkit-progress-value{background:linear-gradient(90deg,#a4cf58,#48ad68);border-radius:8px}
 .farm-draw{border-top:1px solid #dae4d4;padding-top:18px;gap:8px}
-.farm-draw .capsule{width:44px}
+.farm-draw img{width:clamp(56px,18vw,82px)}
 .farm-draw div{flex:1}
 .farm-draw small{display:block;margin-top:3px}
 #viewFarmer .fieldbook #gachaButton{background:#ffdb88;color:#693e10;padding:0 15px;border-radius:23px;max-width:45%;box-shadow:inset 0 -3px #efc16a}
@@ -4181,30 +4186,23 @@ html:has(#viewFarmer.active),body:has(#viewFarmer.active){height:auto;overflow:v
   </button>
 </div>
 
-<div class="farm-welcome"><strong id="homeGreeting">午安，在地小農！</strong><svg class="sprout" aria-hidden="true" viewBox="0 0 60 48">
-      <path fill="#6bbb51" d="M30 21Q28 1 50 3Q50 21 30 21"/>
-      <path fill="#a4d851" d="M30 21Q10 26 7 7Q28 5 30 21"/>
-      <path stroke="#447a37" stroke-width="2.4" stroke-linecap="round" fill="none" d="M30 28Q31 18 20 14M30 23Q31 17 40 12"/>
-      <ellipse cx="30" cy="33" rx="19" ry="12" fill="#ffdb83" stroke="#e9b954" stroke-width="1.4"/>
-      <path stroke="#594532" stroke-width="2.5" stroke-linecap="round" fill="none" d="M22 31v2m16-2v2m-11 2q3 4 6 0"/>
-      <path stroke="#f19873" stroke-width="3" stroke-linecap="round" d="M16 35h3m22 0h3"/>
-    </svg></div>
+<div class="farm-welcome"><strong id="homeGreeting">午安，在地小農！</strong><img src="assets/images/home/home-farmer.png" alt=""></div>
 </div>
 <main class="fieldbook">
 <header><strong>最新農場紀錄</strong><button onclick="switchView('viewConsumer')">查看履歷 ›</button></header>
 <div id="homeSumNote">今天的田裡有什麼新發現？</div>
 <dl>
-<div><dt>作物</dt><dd id="homeSumCrop">—</dd></div>
-<div><dt>溫度</dt><dd id="homeSumTemp">—°C</dd></div>
-<div><dt>濕度</dt><dd id="homeSumHum">—%</dd></div>
-<div><dt>土壤 pH</dt><dd id="homeSumPh">—</dd></div>
+<div><dt class="measure"><img src="assets/images/home/metrics/ic/crop.png" alt="">作物</dt><dd id="homeSumCrop">—</dd></div>
+<div><dt class="measure"><img src="assets/images/home/metrics/ic/temperature.png" alt="">溫度</dt><dd id="homeSumTemp">—°C</dd></div>
+<div><dt class="measure"><img src="assets/images/home/metrics/ic/humidity.png" alt="">濕度</dt><dd id="homeSumHum">—%</dd></div>
+<div><dt class="measure"><img src="assets/images/home/metrics/ic/soil-ph.png" alt="">土壤 pH</dt><dd id="homeSumPh">—</dd></div>
 </dl>
-<button class="write-log" onclick="openQuickLogModal()"><svg viewBox="0 0 24 24"><path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4M4 16l4 4"/></svg>開始紀錄</button>
+<button class="write-log" onclick="openQuickLogModal()"><img src="assets/images/home/start-record-btn.png" alt="開始紀錄"></button>
 <div class="tools-row">
-<button onclick="startCamera()"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/><circle cx="12" cy="13" r="4" fill="#ace0bb"/></svg>拍攝照片</button>
-<button onclick="document.getElementById('farmerAlbumInput').click()"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="2" fill="#ffdb75"/><path fill="#a9decd" d="m4 18 5-5 3 3 5-6 4 5v3q0 2-3 2H6Z"/></svg>上傳照片</button>
-<button onclick="prepareQr()"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4M14 20v1m7-7v.2"/><path stroke-width="2.8" d="M6.5 6.5v.1m11-.1v.1m-11 11v.1"/></svg>產生 QR 碼</button>
-<button onclick="switchView('viewTask')"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="17" rx="3"/><rect x="9" y="2" width="6" height="5" rx="2" fill="#ffce77"/><path d="m8 14 3 3 5-6"/></svg>我的任務</button>
+<button onclick="startCamera()"><img src="assets/images/home/quick/qa-camera.png" alt="">拍攝照片</button>
+<button onclick="document.getElementById('farmerAlbumInput').click()"><img src="assets/images/home/quick/qa-upload.png" alt="">上傳照片</button>
+<button onclick="prepareQr()"><img src="assets/images/home/quick/qa-qr.png" alt="">產生 QR Code</button>
+<button onclick="switchView('viewTask')"><img src="assets/images/home/quick/qa-task.png" alt="">我的任務</button>
 </div>
 <section class="daily-path">
 <header><strong>今日任務</strong><button class="all-tasks" onclick="switchView('viewTask')">查看全部 ›</button></header>
@@ -4212,7 +4210,7 @@ html:has(#viewFarmer.active),body:has(#viewFarmer.active){height:auto;overflow:v
 <div id="dailyHint">完成 6 項任務，獲得 1 張抽獎券</div>
 </section>
 <section class="farm-draw">
-<svg class="capsule" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-28 24 24)" stroke="#98642a" stroke-width="2"><circle cx="24" cy="24" r="19" fill="#fff3c8"/><path fill="#ffb653" d="M5 24a19 19 0 0 0 38 0Z"/><path d="M11 19q2-6 10-9" stroke="white" stroke-width="4" stroke-linecap="round"/></g><path fill="#fff" d="m36 3 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></svg>
+<img src="assets/images/home/gacha/machine.png" alt="">
 <div><strong>農場扭蛋機</strong><small>抽獎券 <b id="homeTicketCount">0</b> 張</small></div>
 <button id="gachaButton" onclick="drawLotteryCharacter()">立即抽獎</button>
 </section>
