@@ -1016,29 +1016,40 @@ input, textarea { width: 100%; padding: 12px; border: 2px solid #eee; border-rad
 }
 
 /* 手機首頁：保留任務與扭蛋完整雙卡，必要時以垂直捲動容納內容。 */
-@media (max-width:600px) {
+@media (max-width:600px), (max-height:900px) {
+  html:has(#viewFarmer.active), body:has(#viewFarmer.active) {
+    height:auto;
+    min-height:100%;
+    overflow:visible;
+  }
   #viewFarmer.home-v2.active {
-    height:100dvh;
+    height:auto;
     min-height:0;
-    overflow-y:auto;
-    -webkit-overflow-scrolling:touch;
-    overscroll-behavior-y:contain;
+    overflow:visible;
   }
   #viewFarmer.home-v2 .hb-wrap {
     height:auto;
-    min-height:calc(100dvh - var(--bottom-nav-height) - env(safe-area-inset-bottom,0px));
+    min-height:100vh;
+    min-height:100dvh;
     grid-template-rows:var(--hero-height) auto auto auto;
+    align-content:start;
     padding-bottom:calc(var(--bottom-nav-height) + env(safe-area-inset-bottom,0px) + 12px);
   }
-  #viewFarmer.home-v2 .hb-duo {
-    height:auto;
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    margin-bottom:calc(var(--bottom-nav-height) + env(safe-area-inset-bottom,0px));
-  }
+  #viewFarmer.home-v2 .hb-duo { height:auto; }
   #viewFarmer.home-v2 .hb-taskcard,
-  #viewFarmer.home-v2 .hb-gachacard { height:auto; min-height:268px; }
+  #viewFarmer.home-v2 .hb-gachacard { height:auto; min-height:240px; }
+  #viewFarmer.home-v2 .hb-gacha-main {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) var(--gacha-image-size);
+    grid-template-rows:auto auto;
+    align-content:center;
+    gap:6px 2px;
+  }
+  #viewFarmer.home-v2 .hb-gacha-desc {grid-area:1/1/2/3;align-self:center}
+  #viewFarmer.home-v2 .hb-gacha-top {grid-area:2/2}
+  #viewFarmer.home-v2 .hb-gacha-countbox {grid-area:2/1;align-self:center}
 }
-
+ 
 @media (max-width:350px) {
   #viewFarmer.home-v2 .hb-chip:first-child .hb-chip-ico {
     width:20px;
@@ -6034,6 +6045,7 @@ function switchView(viewId) {
   if (vp) vp.setAttribute('content', 'width=device-width, initial-scale=1, viewport-fit=cover');
   document.querySelectorAll('.view-screen').forEach(v => v.classList.remove('active'));
   targetView.classList.add('active');
+  window.scrollTo(0, 0);
 
   // Sync bottom tab bar
   const tabMap = { viewFarmer:'tab-farmer', viewConsumer:'tab-consumer', viewGallery:'tab-gallery', viewTask:'tab-task', viewMe:'tab-me' };
@@ -6079,7 +6091,7 @@ document.getElementById('btnSave').style.backgroundColor = "var(--accent-orange)
 document.getElementById('btnCancel').style.display = "block";
 
 // 自動捲動到最上面方便修改
-document.getElementById('viewFarmer').scrollTo({ top: 0, behavior: 'smooth' });
+window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // --- 取消修改 ---
