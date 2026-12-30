@@ -18969,9 +18969,47 @@ async function initAuth() {
       try{role=await Bridge.role(user.uid)}
       catch(e){await _fbAuth.signOut();showLogin('帳號身分讀取失敗，請檢查網路或雲端規則。');return}
       if(_fbAuth.currentUser?.uid!==user.uid)return;
+      if(role===null && !publicView){
+        showLogin('請先選擇帳號身分');
+        const picker=document.createElement('dialog');
+        picker.style.cssText='margin:auto;width:min(88vw,360px);height:auto;box-sizing:border-box;padding:24px;border:none;border-radius:22px;background:#fffdf5;color:#214c36;box-shadow:0 12px 48px #1235';
+        picker.innerHTML=`<form method="dialog" style="display:grid;gap:12px">
+          <strong style="font-size:21px">設定帳號身分</strong>
+          <span style="line-height:1.6">此帳號尚未設定身分。農夫也能使用消費者端。確認後無法自行變更。</span>
+          <button value="farmer" style="background:#28764c;color:white;border:none">🌱 農夫</button>
+          <button value="consumer" style="background:white;color:#235c3d;border:1px solid #28764c">🛒 消費者</button>
+          <button value="cancel" style="background:transparent;border:none;color:#495950">取消並登出</button>
+        </form>`;
+        for(const btn of picker.querySelectorAll('button'))Object.assign(btn.style,{padding:'13px',fontSize:'16px',borderRadius:'12px',cursor:'pointer'});
+        document.body.append(picker);
+        let choice;
+        try{
+          do{
+            picker.returnValue='';
+            const closed=new Promise(resolve=>picker.addEventListener('close',resolve,{once:true}));
+            picker.showModal();await closed;
+            if(_fbAuth.currentUser?.uid!==user.uid)return;
+            choice=picker.returnValue;
+            if(!['farmer','consumer'].includes(choice)){await _fbAuth.signOut();return}
+          }while(!confirm('確定將此帳號設定為「'+(choice==='farmer'?'農夫':'消費者')+'」嗎？確認後無法自行變更。'));
+          showLogin('正在儲存帳號身分…');
+          await Bridge.roleRef(user.uid).set({role:choice});
+          if(_fbAuth.currentUser?.uid!==user.uid)return;
+          role=await Bridge.role(user.uid);
+          if(_fbAuth.currentUser?.uid!==user.uid)return;
+          if(role!==choice)throw Error('Role not confirmed');
+          selectLoginRole(role);
+        }catch(e){
+          if(_fbAuth.currentUser?.uid===user.uid){
+            await _fbAuth.signOut();
+            showLogin('未能確認身分，請重新登入再試。');
+          }
+          return;
+        }finally{picker.remove()}
+      }
       if(role==='farmer' && _entryRole==='farmer' && !publicView)return Bridge.go('farmer');
       if(role==='farmer')back.style.setProperty('display','flex','important');
-      if(!role&&!publicView)alert('舊帳號尚未設定身分，暫以消費者開啟。農夫請由管理員確認原帳號。');
+
       _entryRole='consumer';
       showLogin('正在載入自己的帳號資料…');
       const uid = user.uid;
