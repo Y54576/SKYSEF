@@ -376,7 +376,7 @@ input, textarea { width: 100%; padding: 12px; border: 2px solid #eee; border-rad
 /* Formoya 完整標誌（葉子 + 福萌芽 Formoya 文字） */
 .hb-logo-full { width:56px; height:auto; aspect-ratio:1/1; object-fit:contain; flex-shrink:0; filter:drop-shadow(0 1px 2px rgba(255,255,255,0.6)); }
 /* 農場抽獎券 */
-.hero-topbar .farm-pass{
+.hero-topbar .farm-pass,.farm-pass.ticket-fab{
  position:relative;display:inline-flex;align-items:center;flex:none;gap:6px;height:44px;top:-3px;
  padding:0 14px 0 10px;background:transparent;border:0;cursor:pointer;font-family:inherit;
  filter:drop-shadow(0 3px 4px #4a55272b);transition:transform .16s ease;
@@ -3632,35 +3632,13 @@ body:has(#viewFarmer.active) .ticket-fab { display:none; }
 }
 
 /* Ticket badge */
-.ticket-fab {
-  position: fixed;
-  top: 14px;
-  left: 14px;
-  z-index: 1200;
-  height: 40px;
-  padding: 0 14px;
-  border-radius: 20px;
-  background: rgba(255,210,60,0.2);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255,210,60,0.4);
-  color: #ffe566;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: default;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.22);
-  user-select: none;
+.farm-pass.ticket-fab {
+  position:fixed; top:11px; left:14px; z-index:1200;
+  height:36px; gap:4px; padding:0 12px 0 8px;
 }
-.ticket-count-bubble {
-  font-size: 15px;
-  font-weight: 700;
-  color: #fff;
-  text-shadow: 0 0 8px rgba(255,220,80,0.7);
-}
-
+.ticket-fab .pass-mark{width:21px;height:23px}
+.ticket-fab .pass-stub::before{height:24px}
+.ticket-fab .pass-stub b{font-size:17px}
 /* Ticket toast */
 .ticket-toast {
   position: fixed;
@@ -4237,29 +4215,6 @@ body:has(#viewConsumer.active) #bottomTabbar {
   box-shadow: 0 13px 34px rgba(34, 73, 45, 0.18);
 }
 
-body:has(#viewConsumer.active) .ticket-fab {
-  height: 34px;
-  min-width: 62px;
-  box-sizing: border-box;
-  padding: 0 10px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.94);
-  border-color: rgba(231,235,222,0.92);
-  box-shadow: 0 8px 20px rgba(44,87,55,0.12);
-  color: transparent;
-  font-size: 0;
-}
-body:has(#viewConsumer.active) .ticket-fab::before {
-  content: '';
-  width: 19px;
-  height: 19px;
-  background: url('assets/images/others/coin.png') center / contain no-repeat;
-}
-body:has(#viewConsumer.active) .ticket-count-bubble {
-  color: #17243A;
-  font-size: 15px;
-  text-shadow: none;
-}
 body:has(#viewConsumer.active) .settings-fab {
   width: 34px;
   height: 34px;
@@ -4275,7 +4230,25 @@ body:has(#viewConsumer.active) #loginOverlay { display: none; }
 </head>
 <body>
 
-<div class="ticket-fab" title="抽獎券">🎟 <span class="ticket-count-bubble" id="ticketBadge">0</span></div>
+  <button type="button" class="farm-pass ticket-fab" title="前往農場扭蛋機" onclick="switchView('viewFarmer');document.querySelector('.hb-gachacard').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})">
+    <svg class="pass-paper" aria-hidden="true" viewBox="0 0 152 46" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="badgeIvory" x2=".35" y2="1"><stop stop-color="#fffef4"/><stop offset=".58" stop-color="#fff6d9"/><stop offset="1" stop-color="#f8dfa2"/></linearGradient>
+        <linearGradient id="badgeGold" x2="1" y2=".2"><stop stop-color="#bf8931"/><stop offset=".46" stop-color="#f6d68c"/><stop offset="1" stop-color="#b97a24"/></linearGradient>
+      </defs>
+      <path d="M9 1H143Q151 1 151 9V18a5 5 0 0 0 0 10V37Q151 45 143 45H9Q1 45 1 37V28a5 5 0 0 0 0-10V9Q1 1 9 1Z" fill="url(#badgeIvory)" stroke="url(#badgeGold)" stroke-width="1.6"/>
+      <path d="M9 4H143Q148 4 148 9V16Q138 23 148 30V37Q148 42 143 42H9Q4 42 4 37V30Q14 23 4 16V9Q4 4 9 4Z" fill="none" stroke="#c28f38" stroke-opacity=".62" stroke-width=".8"/>
+    </svg>
+    <svg class="pass-mark" aria-hidden="true" viewBox="0 0 30 32">
+      <circle cx="15" cy="16" r="13.5" fill="#235c43" stroke="#cf9e44" stroke-width="1.5"/>
+      <circle cx="15" cy="16" r="11.5" fill="none" stroke="#edcd81" stroke-width=".6"/>
+      <path fill="#ffdf89" d="M15 17Q14 9 23 9Q22 17 15 17M14 19Q7 19 7 13Q14 13 14 19"/>
+      <path d="M15 16V23M11 23Q15 21 19 23" fill="none" stroke="#ffe7a0" stroke-width="1.5" stroke-linecap="round"/>
+      <path fill="#fff7cf" d="M10 7l.8 2.2L13 10l-2.2.8L10 13l-.8-2.2L7 10l2.2-.8Z"/>
+    </svg>
+    <span class="pass-name">抽獎券</span>
+    <span class="pass-stub" aria-live="polite"><b id="ticketBadge">0</b><small>張</small></span>
+  </button>
 <div class="ticket-toast" id="ticketToast"></div>
 
 
@@ -4499,10 +4472,6 @@ body:has(#viewConsumer.active) #loginOverlay { display: none; }
 <div class="container">
 
 <section class="gallery-hero">
-  <div class="gallery-coin" aria-label="目前金幣">
-    <img src="assets/images/others/coin.png" alt="">
-    <span id="galleryCoinCount">0</span>
-  </div>
   <button class="gallery-settings" type="button" aria-label="開啟設定" onclick="openSettings()">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="3"></circle>
@@ -5646,9 +5615,6 @@ function renderGallery() {
   if (count) count.innerText = `${collected}/${total}`;
   const countFarmer = document.getElementById('galleryCountFarmer');
   if (countFarmer) countFarmer.innerText = `${collected}/${total} 個`;
-  const galleryCoinCount = document.getElementById('galleryCoinCount');
-  const ticketBadge = document.getElementById('ticketBadge');
-  if (galleryCoinCount) galleryCoinCount.textContent = ticketBadge ? ticketBadge.textContent : '0';
 
   const pct = total > 0 ? Math.round(collected / total * 100) : 0;
   if (summary) {
