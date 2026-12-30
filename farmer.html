@@ -423,7 +423,7 @@ input, textarea { width: 100%; padding: 12px; border: 2px solid #eee; border-rad
 
 /* ── 首頁單畫面 Dashboard：共用高度模型 ── */
 :root {
-  --bottom-nav-height:clamp(58px,7dvh,64px);
+  --bottom-nav-height:72px;
   --home-inline:clamp(8px,3.6vw,16px);
   --section-gap:clamp(4px,0.75dvh,7px);
   --nav-content-gap:clamp(6px,0.9dvh,10px);
@@ -1605,59 +1605,26 @@ input, textarea { width: 100%; padding: 12px; border: 2px solid #eee; border-rad
 }
 
 #bottomTabbar {
-  background:
-    linear-gradient(180deg, rgba(255,254,250,0.975), rgba(250,249,244,0.97));
-  border-top:1px solid rgba(42,75,53,0.08);
-  box-shadow:
-    0 -1px 0 rgba(255,255,255,0.94),
-    0 -10px 26px rgba(30,62,41,0.085);
-  backdrop-filter:blur(20px) saturate(1.08);
-  -webkit-backdrop-filter:blur(20px) saturate(1.08);
+  left:0;right:0;margin:auto;width:min(620px,calc(100% - 20px));
+  bottom:calc(8px + env(safe-area-inset-bottom,0px));
+  height:64px;min-height:64px;padding:4px;
+  background:linear-gradient(#fffef9,#fffbee);border:1px solid #fff;
+  border-radius:28px;box-shadow:0 5px 20px #264a3226,0 1px 3px #52653226,inset 0 -2px #ecebd9;
 }
 #bottomTabbar .tab-btn {
-  color:#89958E;
-  border:1px solid transparent;
-  border-radius:clamp(13px,4vw,17px);
-  transition:color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
-  -webkit-tap-highlight-color:transparent;
+  min-width:0;min-height:0;height:54px;border-radius:23px;gap:2px;margin:0;
+  transition:background-color .18s,transform .18s;
 }
-#bottomTabbar .tab-btn .tab-icon-wrap {
-  transform:none;
-  border-radius:clamp(9px,2.8vw,12px);
-  transition:color 160ms ease, filter 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+#bottomTabbar .tab-btn .tab-icon-wrap{width:29px;height:29px;transition:transform .18s}
+#bottomTabbar .tab-btn .tab-label{font-size:12px;font-weight:650;color:#52614f;letter-spacing:.04em}
+#bottomTabbar .tab-btn.active{background:#dff4cc;box-shadow:inset 0 -2px #bfdfac}
+#bottomTabbar .tab-btn.active .tab-icon-wrap{transform:translateY(-2px) scale(1.12);filter:drop-shadow(0 2px 1px #40603222)}
+#bottomTabbar .tab-btn.active .tab-label{color:#17552f;font-weight:800}
+#bottomTabbar .tab-btn:active{transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){
+  #bottomTabbar .tab-btn,#bottomTabbar .tab-icon-wrap{transition:none}
 }
-#bottomTabbar .tab-btn .tab-label {
-  color:#89958E;
-  font-weight:650;
-  letter-spacing:0.015em;
-}
-#bottomTabbar .tab-btn.active {
-  color:var(--brand-green);
-  background:linear-gradient(180deg, rgba(52,153,78,0.075), rgba(52,153,78,0.035));
-  border-color:rgba(39,143,80,0.07);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.76),
-    0 1px 4px rgba(29,98,51,0.035);
-}
-#bottomTabbar .tab-btn.active .tab-icon-wrap {
-  transform:none;
-  background:rgba(48,155,76,0.10);
-  box-shadow:inset 0 0 0 1px rgba(39,143,80,0.06);
-  filter:drop-shadow(0 1px 2px rgba(32,116,59,0.12));
-}
-#bottomTabbar .tab-btn.active .tab-label {
-  color:var(--brand-green);
-  font-weight:750;
-}
-#bottomTabbar .tab-btn:active {
-  background-color:rgba(47,88,65,0.055);
-  box-shadow:inset 0 2px 4px rgba(39,67,48,0.06);
-}
-#bottomTabbar .tab-dot {
-  background:var(--brand-green);
-  box-shadow:0 1px 4px rgba(32,116,59,0.22);
-}
-
+.view-screen:not(#viewFarmer){scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 #viewFarmer.home-v2 button:focus-visible,
 #viewFarmer.home-v2 [onclick]:focus-visible,
 #bottomTabbar .tab-btn:focus-visible {
@@ -4094,20 +4061,6 @@ body:has(#viewFarmer.active) .ticket-fab { display:none; }
 #viewConsumer .tl-empty-title { color: #3D6545; font-size: 13px; font-weight: 800; margin-bottom: 5px; }
 #viewConsumer .tl-empty-text { color: #7C897D; font-size: 11px; line-height: 1.5; }
 
-/* Consumer pages use the reusable detached navigation treatment. */
-body:has(#viewConsumer.active) #bottomTabbar {
-  left: 14px;
-  right: 14px;
-  bottom: 12px;
-  width: auto;
-  min-height: 70px;
-  padding: 8px 5px 10px;
-  border: 1px solid rgba(205, 222, 202, 0.78);
-  border-radius: 25px;
-  background: rgba(255,255,255,0.91);
-  box-shadow: 0 13px 34px rgba(34, 73, 45, 0.18);
-}
-
 body:has(#viewConsumer.active) .settings-fab {
   width: 34px;
   height: 34px;
@@ -4513,58 +4466,36 @@ body:has(#viewConsumer.active) #loginOverlay { display: none; }
 </div>
 </div>
 
-<div class="bottom-tabbar" id="bottomTabbar">
+<div role="navigation" aria-label="農場導覽" class="bottom-tabbar" id="bottomTabbar">
   <button class="tab-btn" id="tab-farmer" onclick="switchView('viewFarmer')">
     <div class="tab-icon-wrap">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 10.5L12 3l9 7.5"/>
-        <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
-        <path d="M9 21v-6h6v6"/>
-      </svg>
+      <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="#41593e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path fill="#fff0ba" d="M7 15h18v12H7z"/><path fill="#ff9666" d="M3 15 14 5q2-2 4 0l11 10-2 3-11-9-11 9z"/><path fill="#8dc779" d="M13 27v-6a3 3 0 0 1 6 0v6z"/><path fill="#8cce73" d="M24 27q-3-8 3-7 5 2 2 7z"/></svg>
     </div>
     <div class="tab-label">首頁</div>
-    <div class="tab-dot"></div>
   </button>
   <button class="tab-btn" id="tab-consumer" onclick="switchView('viewConsumer')">
     <div class="tab-icon-wrap">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
-        <rect x="9" y="3" width="6" height="4" rx="2"/>
-        <line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/>
-      </svg>
+      <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="#41593e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="6" width="20" height="23" rx="4" fill="#ffd084"/><rect x="9" y="9" width="14" height="17" rx="2" fill="#fffdf1" stroke="none"/><rect x="11" y="3" width="10" height="6" rx="2" fill="#a6d9ac"/><path fill="#83c868" d="M12 21Q10 14 21 13Q21 24 12 21Z"/><path d="m11 23 5-5"/></svg>
     </div>
     <div class="tab-label">履歷</div>
-    <div class="tab-dot"></div>
   </button>
   <button class="tab-btn active" id="tab-gallery" onclick="switchView('viewGallery')">
     <div class="tab-icon-wrap">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="3" width="7" height="9" rx="1.5"/><rect x="15" y="3" width="7" height="9" rx="1.5"/>
-        <rect x="2" y="15" width="7" height="6" rx="1.5"/><rect x="15" y="15" width="7" height="6" rx="1.5"/>
-        <rect x="10.5" y="3" width="3" height="18" rx="1"/>
-      </svg>
+      <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="#41593e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path fill="#a1c9f4" d="M3 7q7-3 13 1 6-4 13-1v20q-7-2-13 1-6-3-13-1z"/><path fill="#fffaf0" d="M5 4q6-2 11 2 5-4 11-2v19q-6-1-11 2-5-3-11-2z"/><path d="M16 6v19m3-13h5m-5 4h4m-4 4h3"/><path fill="#ffbe5d" stroke-width="1" d="m10 10 1.4 3 2.6.5-2 2 .5 3-2.5-1.4L8 18l.4-3-2-2 2.7-.2z"/></svg>
     </div>
     <div class="tab-label">圖鑑</div>
-    <div class="tab-dot"></div>
   </button>
   <button class="tab-btn" id="tab-task" onclick="switchView('viewTask')">
     <div class="tab-icon-wrap">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
-      </svg>
+      <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="#41593e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path fill="#ff9976" d="m11 19-4 10 6-2 3 3 3-3 6 2-4-11z"/><circle cx="16" cy="13" r="11" fill="#ffcf57"/><circle cx="16" cy="13" r="8" fill="#fff4b5" stroke="none"/><path stroke-width="2.6" d="m11 13 3.5 3.5L21 10"/></svg>
     </div>
     <div class="tab-label">任務</div>
-    <div class="tab-dot"></div>
   </button>
   <button class="tab-btn" id="tab-me" onclick="switchView('viewMe')">
     <div class="tab-icon-wrap">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="8" r="4"/>
-        <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>
-      </svg>
+      <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="#41593e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path fill="#8ad16d" d="M16 11Q6 12 6 4q8-1 10 7 1-10 11-9-1 9-11 9z"/><rect x="4" y="10" width="24" height="19" rx="9" fill="#ffdc92"/><path d="M11 18v1m10-1v1m-7 2q2 3 4 0"/><path stroke="#f29279" stroke-width="2.5" d="M8 21h1m14 0h1"/></svg>
     </div>
     <div class="tab-label">我的</div>
-    <div class="tab-dot"></div>
   </button>
 </div>
 
@@ -6049,9 +5980,9 @@ function switchView(viewId) {
 
   // Sync bottom tab bar
   const tabMap = { viewFarmer:'tab-farmer', viewConsumer:'tab-consumer', viewGallery:'tab-gallery', viewTask:'tab-task', viewMe:'tab-me' };
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.removeAttribute('aria-current'); });
   const activeTab = document.getElementById(tabMap[viewId]);
-  if (activeTab) activeTab.classList.add('active');
+  if (activeTab) { activeTab.classList.add('active'); activeTab.setAttribute('aria-current','page'); }
 
   if (viewId === 'viewFarmer')  { renderFarmerPhotoGrid(); renderHomeWidgets(); }
   if (viewId === 'viewMe') { renderMePage(); }
