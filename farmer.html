@@ -4043,149 +4043,53 @@ body:has(#viewFarmer.active) .ticket-fab { display:none; }
   margin-bottom: 14px;
 }
 #viewConsumer .cs-timeline-header .panel-title { margin: 0; }
-#viewConsumer .cs-month-selector {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-height: 28px;
-  box-sizing: border-box;
-  padding: 5px 10px;
-  border: 1px solid rgba(148, 181, 130, 0.35);
-  border-radius: 999px;
-  background: rgba(255,255,255,0.72);
-  color: #57705C;
-  font-size: 10px;
-  font-weight: 750;
-  font-family: inherit;
-  box-shadow: 0 3px 9px rgba(63, 102, 59, 0.07);
-  cursor: pointer;
-  touch-action: manipulation;
+#viewConsumer #timelineMonthLabel{display:inline-flex;align-items:center;flex:none;gap:7px;white-space:nowrap;min-height:36px;border:1px solid #cfdfd1;border-radius:14px;padding:0 11px;background:#f5faf4;color:#285942;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+#timelineMonthLabel:before{content:"";width:15px;height:15px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b684a' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='4'/%3E%3Cpath d='M8 3v4m8-4v4M4 10h16M8 15h3'/%3E%3C/svg%3E")}
+#timelineMonthLabel:after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-1px) rotate(45deg)}
+#timelineDatePicker{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(390px,94vw);height:fit-content;max-height:92vh;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;padding:clamp(14px,4.6vw,22px);border:1px solid #fff;border-radius:26px;background:linear-gradient(145deg,#edf6e8,transparent 40%),#fffef9;color:#183f32;font-family:inherit;box-shadow:0 22px 70px #102e2940}
+#timelineDatePicker:not([open]){display:none!important}
+#timelineDatePicker::backdrop{background:#122f2a63;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#timelineDatePicker :is(button,select){font:inherit;color:inherit;min-width:0;margin:0;padding:0;box-sizing:border-box;background:none;border:0;cursor:pointer;touch-action:manipulation}
+#timelineDatePicker :focus-visible,#timelineMonthLabel:focus-visible{outline:2px solid #bf842e;outline-offset:1px}
+#timelineDatePicker .cal-top,#timelineDatePicker .cs-picker-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#timelineDatePicker .cal-top{font-size:18px;font-weight:800;letter-spacing:.04em}
+#timelineDatePicker .cal-top button{font-size:23px;font-weight:400;width:34px;height:34px;border-radius:50%;background:#153c300c}
+#timelineDatePicker .cs-picker-toolbar{display:grid;grid-template-columns:36px minmax(0,1.25fr) minmax(0,1fr) 36px;align-items:center;gap:6px;margin:14px 0 12px}
+#timelineDatePicker .cs-picker-nav{font:24px/1 system-ui;border:1px solid #d4e3d5;background:#fff;border-radius:13px;height:36px}
+#timelineDatePicker .cs-picker-select{background:#ffffffb8;border:1px solid #d9e5d9;border-radius:12px;height:38px;text-align:center;font-size:15px;font-weight:700;padding-inline:3px}
+#timelineDatePicker :is(.cs-picker-weekdays,.cs-picker-days){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;align-items:center;justify-items:center}
+#timelineDatePicker .cs-picker-weekdays{color:#687c71;font-size:12px;font-weight:700;margin-bottom:6px}
+#timelineDatePicker .cs-picker-weekdays span:first-child,#timelineDatePicker .cs-picker-weekdays span:last-child{color:#a5642a}
+#timelineDatePicker .cs-picker-day{position:relative;font:600 15px/1 system-ui;font-variant-numeric:tabular-nums;width:100%;max-width:42px;height:clamp(35px,6.5dvh,42px);border-radius:14px}
+#timelineDatePicker .cs-picker-day:disabled{visibility:hidden}
+#timelineDatePicker .cs-picker-day.has-records:after,#timelineDatePicker .cal-key:before{content:"";display:inline-block;width:5px;height:5px;background:#bc8433;border-radius:50%}
+#timelineDatePicker .cs-picker-day.has-records:after{position:absolute;bottom:3px;left:calc(50% - 2.5px)}
+#timelineDatePicker .cs-picker-day[aria-current=date]{box-shadow:inset 0 0 0 1px #77ac87;color:#246441}
+#timelineDatePicker .cs-picker-day.selected,#timelineDatePicker .primary{background:#216047;color:white;box-shadow:0 3px 8px #1a4d3226}
+#timelineDatePicker .selected.has-records:after{background:#ffe49b}
+#timelineDatePicker .cs-picker-footer{border-top:1px solid #e0e7da;margin-top:12px;padding-top:12px}
+#timelineDatePicker .cal-key{font-size:12px;color:#546b5c}
+#timelineDatePicker .cal-key:before{margin:0 6px 2px 0}
+#timelineDatePicker .cs-picker-action{font-size:13px;font-weight:700;padding:0 13px;height:39px;border-radius:13px}
+#timelineDatePicker .today-btn{margin-left:auto}
+#timelineDatePicker button:active{transform:scale(.96)}
+@media(max-height:520px){
+ #timelineDatePicker{padding:9px 14px;border-radius:18px}
+ #timelineDatePicker .cal-top{font-size:15px}
+ #timelineDatePicker .cal-top button{height:26px}
+ #timelineDatePicker .cs-picker-toolbar{margin:3px 0 6px}
+ #timelineDatePicker .cs-picker-toolbar :is(button,select),#timelineDatePicker .cs-picker-action{height:31px}
+ #timelineDatePicker .cs-picker-day{height:clamp(27px,8.6dvh,35px);font-size:13px}
+ #timelineDatePicker .cs-picker-footer{margin-top:4px;padding-top:5px}
 }
-#viewConsumer .cs-month-selector:focus-visible {
-  outline: 2px solid rgba(74, 154, 91, 0.42);
-  outline-offset: 2px;
-}
-#viewConsumer .cs-month-selector::before {
-  content: '▣';
-  color: #75A36D;
-  font-size: 10px;
-}
-#viewConsumer .cs-month-selector::after {
-  content: '⌄';
-  color: #7A8D7D;
-  font-size: 11px;
-  transform: translateY(-1px);
-}
-#viewConsumer .cs-date-picker {
-  display: none;
-  position: absolute;
-  z-index: 25;
-  top: 54px;
-  left: 12px;
-  right: 12px;
-  width: auto;
-  max-width: calc(100% - 24px);
-  max-height: min(380px, calc(100dvh - 150px));
-  overflow-y: auto;
-  box-sizing: border-box;
-  padding: 12px;
-  border: 1px solid rgba(144, 181, 133, 0.5);
-  border-radius: 20px;
-  background: rgba(255, 255, 252, 0.98);
-  box-shadow: 0 16px 38px rgba(44, 82, 47, 0.2);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-#viewConsumer .cs-date-picker.open { display: block; }
-#viewConsumer .cs-picker-toolbar {
-  display: grid;
-  grid-template-columns: 30px minmax(0, 1fr) minmax(0, 0.82fr) 30px;
-  gap: 6px;
-  align-items: center;
-  margin-bottom: 10px;
-}
-#viewConsumer .cs-picker-nav,
-#viewConsumer .cs-picker-select,
-#viewConsumer .cs-picker-action,
-#viewConsumer .cs-picker-day {
-  border: 1px solid rgba(138, 176, 129, 0.34);
-  background: #F5FAF2;
-  color: #405F48;
-  font-family: inherit;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-#viewConsumer .cs-picker-nav {
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border-radius: 10px;
-  font-size: 15px;
-}
-#viewConsumer .cs-picker-select {
-  width: 100%;
-  min-width: 0;
-  height: 30px;
-  padding: 0 5px;
-  border-radius: 10px;
-  font-size: 11px;
-  font-weight: 750;
-}
-#viewConsumer .cs-picker-weekdays,
-#viewConsumer .cs-picker-days {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
-}
-#viewConsumer .cs-picker-weekdays {
-  margin-bottom: 4px;
-  color: #839087;
-  font-size: 9px;
-  font-weight: 750;
-  text-align: center;
-}
-#viewConsumer .cs-picker-weekdays > span { padding: 3px 0; }
-#viewConsumer .cs-picker-day {
-  aspect-ratio: 1;
-  min-width: 0;
-  padding: 0;
-  border-color: transparent;
-  border-radius: 10px;
-  font-size: 10px;
-  font-weight: 700;
-}
-#viewConsumer .cs-picker-day.has-records {
-  border-color: rgba(88, 157, 94, 0.34);
-  background: #EBF6E8;
-}
-#viewConsumer .cs-picker-day.selected {
-  border-color: #398B50;
-  background: #3FA45C;
-  color: #fff;
-}
-#viewConsumer .cs-picker-day:disabled {
-  visibility: hidden;
-  pointer-events: none;
-}
-#viewConsumer .cs-picker-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 10px;
-}
-#viewConsumer .cs-picker-action {
-  min-height: 30px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 750;
-}
-#viewConsumer .cs-picker-action.primary {
-  border-color: rgba(63, 164, 92, 0.45);
-  background: #E6F4E5;
-  color: #347448;
-}
+#timelineDatePicker .cal-top,#timelineDatePicker .cal-top button,#timelineDatePicker .cs-picker-toolbar :is(button,select,option),#timelineDatePicker .cs-picker-day,#timelineDatePicker .today-btn{color:#204b39!important}
+#timelineDatePicker .cs-picker-weekdays span{color:#597265!important}
+#timelineDatePicker .cs-picker-weekdays span:is(:first-child,:last-child){color:#a46127!important}
+#timelineDatePicker .cs-picker-day.selected,#timelineDatePicker .primary{color:#fff!important}
+#timelineDatePicker .cs-picker-day.has-records:not(.selected){background:#edf5e8}
+#timelineDatePicker .cal-top{justify-content:flex-start}
+#timelineDatePicker .cal-top button{margin-left:auto}
+#timelineDatePicker .cal-top::before{content:"";width:19px;height:21px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232c7250' d='M11 15Q0 15 1 5Q11 5 11 15M12 12Q12 1 23 1Q23 12 12 12'/%3E%3Cpath fill='none' stroke='%232c7250' stroke-width='2' stroke-linecap='round' d='M12 12v9m-6 0q6-3 12 0'/%3E%3C/svg%3E")}
 #viewConsumer .tl-section {
   display: grid;
   grid-template-columns: 58px minmax(0, 1fr);
@@ -4726,7 +4630,8 @@ body:has(#viewConsumer.active) #loginOverlay { display: none; }
   <div class="panel-title"><img class="cs-panel-icon" src="assets/images/icons/icon-task.png" alt=""><span>每日記錄</span></div>
   <button class="cs-month-selector" id="timelineMonthLabel" type="button" aria-expanded="false" aria-controls="timelineDatePicker" onclick="toggleTimelineDatePicker(event)">2026年7月</button>
 </div>
-<div class="cs-date-picker" id="timelineDatePicker" aria-hidden="true">
+<dialog class="cs-date-picker" id="timelineDatePicker" aria-label="選擇履歷日期" oncancel="event.preventDefault();closeTimelineDatePicker()" onclick="if(event.target===this && (event.clientX < this.getBoundingClientRect().left || event.clientX > this.getBoundingClientRect().right || event.clientY < this.getBoundingClientRect().top || event.clientY > this.getBoundingClientRect().bottom))closeTimelineDatePicker()">
+  <div class="cal-top">選擇日期<button type="button" aria-label="關閉" onclick="closeTimelineDatePicker()">×</button></div>
   <div class="cs-picker-toolbar">
     <button class="cs-picker-nav" type="button" aria-label="上一個月" onclick="shiftTimelineMonth(-1)">‹</button>
     <select class="cs-picker-select" id="timelineYearSelect" aria-label="選擇年份" onchange="changeTimelineYear(this.value)"></select>
@@ -4738,10 +4643,11 @@ body:has(#viewConsumer.active) #loginOverlay { display: none; }
   </div>
   <div class="cs-picker-days" id="timelineCalendarDays" role="grid" aria-label="選擇日期"></div>
   <div class="cs-picker-footer">
+    <span class="cal-key">有紀錄</span>
+    <button class="cs-picker-action today-btn" type="button" onclick="pickTimelineToday()">今天</button>
     <button class="cs-picker-action primary" type="button" onclick="showTimelineWholeMonth()">顯示整月</button>
-    <button class="cs-picker-action" type="button" onclick="closeTimelineDatePicker()">關閉</button>
   </div>
-</div>
+</dialog>
 <div id="dailyTimeline"></div>
 </div>
 
@@ -5850,38 +5756,44 @@ function timelineMinutes(value) {
   return match ? Number(match[1]) * 60 + Number(match[2]) : null;
 }
 
-function closeTimelineDatePicker() {
-  const picker = document.getElementById('timelineDatePicker');
-  const selector = document.getElementById('timelineMonthLabel');
-  if (picker) {
-    picker.classList.remove('open');
-    picker.setAttribute('aria-hidden', 'true');
+let calendarBeforeOpen=null;
+function closeTimelineDatePicker(commit=false){
+  const picker=document.getElementById('timelineDatePicker');
+  if(!picker.open)return;
+  picker.close();
+  document.getElementById('timelineMonthLabel').setAttribute('aria-expanded','false');
+  if(!commit && calendarBeforeOpen){
+    [timelineSelectedYear,timelineSelectedMonth,timelineSelectedDay]=calendarBeforeOpen;
+    renderDailyTimeline();
   }
-  if (selector) selector.setAttribute('aria-expanded', 'false');
+  calendarBeforeOpen=null;
 }
-
-function toggleTimelineDatePicker(event) {
-  if (event) event.stopPropagation();
-  const picker = document.getElementById('timelineDatePicker');
-  const selector = document.getElementById('timelineMonthLabel');
-  if (!picker || !selector) return;
-  const opening = !picker.classList.contains('open');
-  picker.classList.toggle('open', opening);
-  picker.setAttribute('aria-hidden', String(!opening));
-  selector.setAttribute('aria-expanded', String(opening));
-  if (opening) renderTimelineDatePicker();
+function toggleTimelineDatePicker(event){
+  event?.stopPropagation();
+  const picker=document.getElementById('timelineDatePicker');
+  if(picker.open)return closeTimelineDatePicker();
+  calendarBeforeOpen=[timelineSelectedYear,timelineSelectedMonth,timelineSelectedDay];
+  renderTimelineDatePicker();
+  picker.showModal();
+  document.getElementById('timelineMonthLabel').setAttribute('aria-expanded','true');
+}
+function pickTimelineToday(){
+  const today=new Date();
+  timelineSelectedYear=today.getFullYear();
+  timelineSelectedMonth=today.getMonth()+1;
+  selectTimelineDay(today.getDate());
 }
 
 function changeTimelineYear(value) {
   timelineSelectedYear = Number(value);
   timelineSelectedDay = null;
-  renderDailyTimeline();
+  renderTimelineDatePicker();
 }
 
 function changeTimelineMonth(value) {
   timelineSelectedMonth = Number(value);
   timelineSelectedDay = null;
-  renderDailyTimeline();
+  renderTimelineDatePicker();
 }
 
 function shiftTimelineMonth(step) {
@@ -5892,19 +5804,19 @@ function shiftTimelineMonth(step) {
   timelineSelectedYear = year;
   timelineSelectedMonth = month;
   timelineSelectedDay = null;
-  renderDailyTimeline();
+  renderTimelineDatePicker();
 }
 
 function selectTimelineDay(day) {
   timelineSelectedDay = Number(day);
   renderDailyTimeline();
-  closeTimelineDatePicker();
+  closeTimelineDatePicker(true);
 }
 
 function showTimelineWholeMonth() {
   timelineSelectedDay = null;
   renderDailyTimeline();
-  closeTimelineDatePicker();
+  closeTimelineDatePicker(true);
 }
 
 function renderTimelineDatePicker() {
@@ -5936,15 +5848,14 @@ function renderTimelineDatePicker() {
     cells.push(`<button class="cs-picker-day${hasRecords ? ' has-records' : ''}${selected ? ' selected' : ''}" type="button" role="gridcell" aria-label="${timelineSelectedYear}年${timelineSelectedMonth}月${day}日${hasRecords ? '，有紀錄' : ''}" onclick="selectTimelineDay(${day})">${day}</button>`);
   }
   daysEl.innerHTML = cells.join('');
+  const now=new Date();
+  for(const btn of daysEl.querySelectorAll('button:not(:disabled)')){
+    btn.setAttribute('aria-selected',String(btn.classList.contains('selected')));
+    if(timelineSelectedYear===now.getFullYear() && timelineSelectedMonth===now.getMonth()+1 && Number(btn.textContent)===now.getDate())btn.setAttribute('aria-current','date');
+  }
 }
 
-document.addEventListener('click', event => {
-  const picker = document.getElementById('timelineDatePicker');
-  const selector = document.getElementById('timelineMonthLabel');
-  if (picker && picker.classList.contains('open') && !picker.contains(event.target) && event.target !== selector) {
-    closeTimelineDatePicker();
-  }
-});
+
 
 function renderDailyTimeline() {
   const el = document.getElementById('dailyTimeline');
@@ -6019,7 +5930,7 @@ function renderDailyTimeline() {
   const sorted = allSortedDates.filter(date => selectedDayKey ? date === selectedDayKey : date.startsWith(`${selectedMonthKey}/`));
   const palette = ['#80e5a0','#64b5f6','#ffb74d','#f48fb1','#b39ddb'];
   const monthLabel = document.getElementById('timelineMonthLabel');
-  if (monthLabel) monthLabel.textContent = `${timelineSelectedYear}年${timelineSelectedMonth}月`;
+  if (monthLabel) monthLabel.textContent = `${timelineSelectedYear}年${timelineSelectedMonth}月` + (timelineSelectedDay ? timelineSelectedDay+"日" : "");
 
   if (sorted.length === 0) {
     el.innerHTML = `<div class="tl-empty">
