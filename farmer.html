@@ -218,6 +218,8 @@ input, textarea { width: 100%; padding: 12px; border: 2px solid #eee; border-rad
 @media(min-width:960px){#viewTask.task-light{background-size:cover;background-position:center 10%}}
 #viewTask .tk-card-head{display:flex;align-items:center;justify-content:space-between;font-weight:750;font-size:17px;margin-bottom:6px}
 #viewTask .tk-card-count,#viewTask .tk-footnote,#viewTask .tk-ach-desc{font-size:13px;color:#657369;font-weight:400}
+#viewTask #dailyReward{background:#fff3cf;color:#735018;font-size:14px;font-weight:700;text-align:center;padding:10px 5px;border-radius:14px;margin-top:12px}
+#viewTask #dailyReward.claimed{background:#e6f6dc;color:#256338}
 #viewTask .tk-footnote{text-align:center;padding-top:10px}
 #viewTask :is(.tk-ach,.tk-task){display:flex;gap:10px;align-items:center;padding:15px 0;font-size:15px}
 #viewTask :is(.tk-ach,.tk-task)+:is(.tk-ach,.tk-task){border-top:1px solid #ebede6}
@@ -4406,7 +4408,7 @@ body:has(#viewConsumer.active) #loginOverlay { display: none; }
 </div>
 <section class="tk-card" id="dailyTaskPanel">
 <div class="tk-card-head">今日進度<span id="dailyTaskCount" class="tk-card-count"></span></div>
-<div id="dailyTaskList"></div><div class="tk-footnote">每日午夜重置</div>
+<div id="dailyReward" role="status"></div><div id="dailyTaskList"></div><div class="tk-footnote">每日午夜重置</div>
 </section>
 <section class="tk-card" id="achievementPanel" hidden>
 <div class="tk-card-head">農場成就<span id="achieveCount" class="tk-card-count"></span></div>
@@ -5083,22 +5085,34 @@ function showTicketToast(msg) {
   _toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
 }
 
-function _tryAwardDailyTaskTicket() {
-  const today = _getTodayStr();
-  if (localStorage.getItem('skysef_ticket_task_date') === today) return;
-  const state = _getDailyTaskState();
-  const dailyPhotos = JSON.parse(localStorage.getItem('puli_daily_photos') || '[]');
-  const todayPhoto = dailyPhotos.some(p => p.date === today);
-  const dateMD = today.slice(5);
-  const todayLog = logs.some(l => l.fullDate === today || (l.date && l.date.startsWith(dateMD)));
-  const manualDone = MANUAL_TASKS.every(n => !!state.manual[n]);
-  if (todayPhoto && todayLog && manualDone) {
-    _tickets++;
-    localStorage.setItem('skysef_ticket_task_date', today);
-    _saveTickets();
-    showTicketToast('🎟 完成今日全部任務！獲得 1 張抽獎券');
-    setTimeout(() => addExp(EXP_REWARDS.allTaskBonus, '完成今日全部任務'), 800);
+// Daily rewards use the same six completion flags shown in the task list.
+function reconcileDailyReward(today, remaining) {
+  if (!_activeUid) return;
+  const status = document.getElementById('dailyReward');
+  const key = 'skysef_ticket_task_date';
+  const previous = localStorage.getItem(key);
+  const balance = localStorage.getItem('skysef_tickets');
+  let claimed = previous === today && balance !== null;
+  if (!claimed && remaining === 0) {
+    const before = Number(balance || 0);
+    try {
+      localStorage.setItem(key, today);
+      _tickets = before + 1;
+      _saveTickets();
+    } catch (err) {
+      _tickets = before;
+      if (previous === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, previous);
+      status.textContent = '發券未成功，請清出儲存空間後重開任務頁';
+      return;
+    }
+    claimed = true;
+    _exp += EXP_REWARDS.allTaskBonus;
+    _saveExp();
+    showTicketToast('今日任務完成！抽獎券 +1 張');
   }
+  status.classList.toggle('claimed', claimed);
+  status.textContent = claimed ? '✓ 今日已領取 1 張抽獎券' : `再完成 ${remaining} 項任務，獲得 1 張抽獎券`;
 }
 
 function _tryAwardStreakTicket() {
@@ -5144,7 +5158,6 @@ function toggleManualTask(name) {
   _saveDailyTaskState(state);
   if (shouldAward) addExp(EXP_REWARDS.manualTask, `完成任務：${name}`);
   renderTaskView();
-  _tryAwardDailyTaskTicket();
 }
 
 function _getConsecutiveDays() {
@@ -5178,6 +5191,7 @@ function renderDailyTasks() {
     ...MANUAL_TASKS.map(n => ({ name: n, done: !!state.manual[n], auto: false })),
   ];
   const doneCount = tasks.filter(t => t.done).length;
+  reconcileDailyReward(today, tasks.length - doneCount);
   if (countEl) countEl.textContent = `${doneCount} / ${tasks.length}`;
 
   el.innerHTML = tasks.map(t => {
@@ -5218,8 +5232,8 @@ function renderAchievements() {
 }
 
 function renderTaskView() {
-  renderExpPanel();
   renderDailyTasks();
+  renderExpPanel();
   renderAchievements();
   renderTitles();
 }
@@ -5928,7 +5942,6 @@ function _storePhoto(dataUrl) {
   if (_todayPhotoCount <= 1) addExp(EXP_REWARDS.dailyPhoto, '上傳今日植物照片');
   renderTaskView();
   renderHomeWidgets();
-  _tryAwardDailyTaskTicket();
   _tryAwardStreakTicket();
 }
 
@@ -6011,7 +6024,6 @@ function saveQuickLog() {
   renderTaskView();
   renderHomeWidgets();
   closeQuickLogModal();
-  _tryAwardDailyTaskTicket();
   _tryAwardStreakTicket();
 }
 
@@ -6102,6 +6114,7 @@ alert("已儲存在本機。請到 QR Code 重新發布以更新公開履歷。"
 }
 
 localStorage.setItem('puli_dynamic_resume', JSON.stringify(logs));
+renderTaskView();
 clearForm();
 resetFormUI();
 renderFarmerLogs();
