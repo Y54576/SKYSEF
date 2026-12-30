@@ -375,16 +375,22 @@ input, textarea { width: 100%; padding: 12px; border: 2px solid #eee; border-rad
 .hb-logo { width:36px; height:36px; object-fit:contain; flex-shrink:0; }
 /* Formoya 完整標誌（葉子 + 福萌芽 Formoya 文字） */
 .hb-logo-full { width:56px; height:auto; aspect-ratio:1/1; object-fit:contain; flex-shrink:0; filter:drop-shadow(0 1px 2px rgba(255,255,255,0.6)); }
-/* 我的點數藥丸徽章（數字為即時 EXP，依 UID 隔離，不寫死於圖片） */
-.hb-points { display:inline-flex; align-items:center; gap:8px; flex-shrink:0; cursor:pointer;
-  background:linear-gradient(180deg,#fffdf6,#fdf3d4); border:1.5px solid rgba(241,204,120,0.95);
-  border-radius:999px; padding:7px 14px 7px 8px; box-shadow:0 4px 12px rgba(190,150,40,0.20), inset 0 1px 0 rgba(255,255,255,0.9);
-  line-height:normal; -webkit-tap-highlight-color:transparent; }
-.hb-points:active { transform:translateY(1px); box-shadow:0 2px 6px rgba(190,150,40,0.20), inset 0 1px 0 rgba(255,255,255,0.9); }
-.hb-points-coin { width:24px; height:24px; object-fit:contain; flex-shrink:0; filter:drop-shadow(0 1px 1px rgba(160,110,20,0.25)); }
-.hb-points-txt { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
-.hb-points-label { font-size:10px; font-weight:800; color:#8a6a12 !important; letter-spacing:0.01em; line-height:1.25; white-space:nowrap; }
-.hb-points-val { font-size:17px; font-weight:900; color:#5f4708 !important; letter-spacing:0.01em; line-height:1.15; }
+/* 農場抽獎券 */
+.hero-topbar .farm-pass{
+ position:relative;display:inline-flex;align-items:center;flex:none;gap:6px;height:44px;top:-3px;
+ padding:0 14px 0 10px;background:transparent;border:0;cursor:pointer;font-family:inherit;
+ filter:drop-shadow(0 3px 4px #4a55272b);transition:transform .16s ease;
+ -webkit-tap-highlight-color:transparent;
+}
+.farm-pass:active{transform:translateY(1px) scale(.97)}
+.farm-pass:focus-visible{outline:3px solid #215739;outline-offset:3px;border-radius:9px}
+.farm-pass .pass-paper{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.farm-pass .pass-mark{width:26px;height:28px}
+.farm-pass .pass-name{font-size:13px;font-weight:800;letter-spacing:.04em;color:#234e39!important;white-space:nowrap}
+.farm-pass .pass-stub{display:flex;align-items:baseline;gap:3px;min-width:32px;justify-content:center;position:relative;margin-left:4px;padding-left:11px;color:#634116!important}
+.pass-stub::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);height:32px;border-left:1px dashed #ac813f}
+.pass-stub b{font:800 19px/1.1 Inter,system-ui,sans-serif;color:#523912!important;font-variant-numeric:tabular-nums}
+.pass-stub small{font-size:11px;font-weight:700;color:#795421!important}
 .hb-brand { flex:1; min-width:0; }
 .hb-brand-t { font-size:15px; font-weight:800; color:#1F2937 !important; line-height:1.1; }
 .hb-brand-s { font-size:9px; color:#6B7280 !important; font-weight:600; }
@@ -632,17 +638,6 @@ input, textarea { width: 100%; padding: 12px; border: 2px solid #eee; border-rad
   width:clamp(50px,15vw,60px);
   height:auto;
 }
-#viewFarmer.home-v2 .hb-points {
-  padding:clamp(4px,1.2vw,5px) clamp(10px,3vw,13px) clamp(4px,1.2vw,5px) clamp(6px,1.8vw,7px);
-}
-#viewFarmer.home-v2 .hb-points-coin {
-  width:clamp(21px,6vw,25px);
-  height:clamp(21px,6vw,25px);
-}
-#viewFarmer.home-v2 .hb-points-val {
-  font-size:clamp(14px,4.2vw,17px);
-}
-
 /* 今日農場紀錄與快速操作維持內容高度 */
 #viewFarmer.home-v2 .hb-card {
   border-radius:var(--home-card-radius);
@@ -4407,9 +4402,24 @@ body:has(#viewConsumer.active) #loginOverlay { display: none; }
 <div class="hero-banner">
 <div class="hb-topbar hero-topbar">
   <img class="hb-logo-full" src="assets/images/logo-formoya.png" alt="福萌芽 Formoya">
-  <button class="hb-points" onclick="switchView('viewMe')" aria-label="我的點數">
-    <img class="hb-points-coin" src="assets/images/others/coin.png" alt="">
-    <span class="hb-points-txt"><span class="hb-points-label">我的點數</span><span class="hb-points-val" id="homePointsVal">0</span></span>
+  <button type="button" class="farm-pass" title="前往農場扭蛋機" onclick="document.querySelector('.hb-gachacard').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})">
+    <svg class="pass-paper" aria-hidden="true" viewBox="0 0 152 46" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="passIvory" x2=".35" y2="1"><stop stop-color="#fffef4"/><stop offset=".58" stop-color="#fff6d9"/><stop offset="1" stop-color="#f8dfa2"/></linearGradient>
+        <linearGradient id="passGold" x2="1" y2=".2"><stop stop-color="#bf8931"/><stop offset=".46" stop-color="#f6d68c"/><stop offset="1" stop-color="#b97a24"/></linearGradient>
+      </defs>
+      <path d="M9 1H143Q151 1 151 9V18a5 5 0 0 0 0 10V37Q151 45 143 45H9Q1 45 1 37V28a5 5 0 0 0 0-10V9Q1 1 9 1Z" fill="url(#passIvory)" stroke="url(#passGold)" stroke-width="1.6"/>
+      <path d="M9 4H143Q148 4 148 9V16Q138 23 148 30V37Q148 42 143 42H9Q4 42 4 37V30Q14 23 4 16V9Q4 4 9 4Z" fill="none" stroke="#c28f38" stroke-opacity=".62" stroke-width=".8"/>
+    </svg>
+    <svg class="pass-mark" aria-hidden="true" viewBox="0 0 30 32">
+      <circle cx="15" cy="16" r="13.5" fill="#235c43" stroke="#cf9e44" stroke-width="1.5"/>
+      <circle cx="15" cy="16" r="11.5" fill="none" stroke="#edcd81" stroke-width=".6"/>
+      <path fill="#ffdf89" d="M15 17Q14 9 23 9Q22 17 15 17M14 19Q7 19 7 13Q14 13 14 19"/>
+      <path d="M15 16V23M11 23Q15 21 19 23" fill="none" stroke="#ffe7a0" stroke-width="1.5" stroke-linecap="round"/>
+      <path fill="#fff7cf" d="M10 7l.8 2.2L13 10l-2.2.8L10 13l-.8-2.2L7 10l2.2-.8Z"/>
+    </svg>
+    <span class="pass-name">抽獎券</span>
+    <span class="pass-stub" aria-live="polite"><b id="homePassCount">0</b><small>張</small></span>
   </button>
 </div>
 
@@ -5322,6 +5332,8 @@ function _saveTickets() {
 }
 
 function _renderTicketBadge() {
+  const pass = document.getElementById('homePassCount');
+  if (pass) pass.textContent = _tickets;
   const el = document.getElementById('ticketBadge');
   if (el) el.textContent = _tickets;
 }
@@ -6989,9 +7001,7 @@ function renderHomeWidgets() {
   const wloc = document.getElementById('homeWeatherLoc');
   if (wloc) wloc.textContent = farmProfile.location || '台灣在地';
 
-  // 我的點數徽章（顯示目前登入者的即時積分／EXP，依 UID 隔離，不寫死於圖片）
-  const hpv = document.getElementById('homePointsVal');
-  if (hpv) hpv.textContent = _exp;
+  _renderTicketBadge();
 
   // 今日農場紀錄摘要（取最新一筆日誌）
   const latest = logs[0];
