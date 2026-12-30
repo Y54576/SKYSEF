@@ -4099,17 +4099,21 @@ html:has(#viewFarmer.active),body:has(#viewFarmer.active){height:auto;overflow:v
 .tools-row{display:flex;margin:18px -8px;justify-content:space-around}
 #viewFarmer .tools-row button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(11px,3.2vw,14px);flex:1}
 .tools-row img{width:50px;height:50px;object-fit:cover;border-radius:50%}
-.daily-path{border-top:1px solid #dae4d4;padding:8px 0 18px}
-.path-row{margin:3px 0 7px}
-.path-row progress{appearance:none;flex:1;min-width:0;height:10px;border:none;border-radius:8px;overflow:hidden;background:#e1ecd9;accent-color:#6ab356}
-.path-row progress::-webkit-progress-bar{background:#e1ecd9}
-.path-row progress::-webkit-progress-value{background:linear-gradient(90deg,#a4cf58,#48ad68);border-radius:8px}
-.farm-draw{border-top:1px solid #dae4d4;padding-top:18px;gap:8px}
-.farm-draw img{width:clamp(56px,18vw,82px)}
-.farm-draw div{flex:1}
-.farm-draw small{display:block;margin-top:3px}
-#viewFarmer .fieldbook #gachaButton{background:#ffdb88;color:#693e10;padding:0 15px;border-radius:23px;max-width:45%;box-shadow:inset 0 -3px #efc16a}
-#viewFarmer .fieldbook .all-draws{display:block;margin:auto}
+#viewFarmer .meadow{position:relative;isolation:isolate;margin:0 -12px;border-radius:28px;padding:6px 16px 12px;background:linear-gradient(#e6f5f6,#fffbe7 45%,#daedbc 75%);overflow:hidden}
+#viewFarmer .meadow .hills{position:absolute;inset:22% 0 auto;width:100%;height:78%;z-index:-1}
+#viewFarmer .meadow #homeRingText{font-family:FarmSans,sans-serif;font-size:15px;color:#37794f;margin-left:5px}
+#viewFarmer .meadow #dailyHint{color:#486449}
+#viewFarmer .meadow .trail{position:relative;display:block;width:100%;height:72px;margin:3px 0 0}
+#viewFarmer .trail svg{width:100%;height:100%;stroke:none}
+#viewFarmer .trail span{position:absolute;transform:translate(-50%,-50%);border:2px solid #fefdf4;color:#97642b;background:#ffedba;box-shadow:0 2px 0 #c39a52,0 3px 7px #81652e35;border-radius:50%;width:29px;height:29px;display:grid;place-items:center;font-size:15px}
+#viewFarmer .trail span.done{background:#39845a;color:white;box-shadow:0 2px 0 #286846}
+#viewFarmer .trail .done svg{width:18px;height:18px}
+#viewFarmer .meadow .farm-draw{padding:0 5% 0 4%;gap:6px}
+#viewFarmer .meadow .farm-draw small{display:block;margin:3px 0 8px;color:#35573d}
+#viewFarmer .meadow #gachaButton{background:linear-gradient(#ffdf82,#ffb940);color:#633813;padding:0 20px;border-radius:24px;border:2px solid #fff8dd;box-shadow:0 3px 0 #c8943b;min-height:42px}
+#viewFarmer .meadow .all-draws{font-size:13px;color:#365d36}
+#viewFarmer .meadow .all-draws img{display:block;margin:-12px auto 2px;width:clamp(86px,26vw,112px);filter:drop-shadow(0 4px 3px #3f641f26)}
+@media(max-width:360px){#viewFarmer .meadow .farm-draw{padding:0}#viewFarmer .meadow #gachaButton{padding:0 12px}}
 #lotteryResult:not(:empty){text-align:center;padding-top:12px}
 /* Copyright 2012 Google Inc. All Rights Reserved.
 
@@ -4407,18 +4411,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <button onclick="prepareQr()"><img src="assets/images/home/quick/qa-qr.png" alt="">產生 QR Code</button>
 <button onclick="switchView('viewTask')"><img src="assets/images/home/quick/qa-task.png" alt="">我的任務</button>
 </div>
-<section class="daily-path">
-<header><strong>今日任務</strong><button class="all-tasks" onclick="switchView('viewTask')">查看全部 ›</button></header>
-<div class="path-row"><progress id="farmProgress" max="6" value="0" aria-label="今日任務進度"></progress><b id="homeRingText">0/6</b></div>
+<section class="meadow">
+<header><strong>今日任務 <b id="homeRingText">0/6</b></strong><button class="all-tasks" onclick="switchView('viewTask')">查看全部 ›</button></header>
 <div id="dailyHint">完成 6 項任務，獲得 1 張抽獎券</div>
-</section>
-<section class="farm-draw">
-<img src="assets/images/home/gacha/machine.png" alt="">
-<div><strong>農場扭蛋機</strong><small>抽獎券 <b id="homeTicketCount">0</b> 張</small></div>
-<button id="gachaButton" onclick="drawLotteryCharacter()">立即抽獎</button>
-</section>
+<svg class="hills" aria-hidden="true" viewBox="0 0 380 180" preserveAspectRatio="none">
+<path fill="#e5efbc" d="M0 53Q59 13 166 50T380 24V180H0Z"/>
+<path fill="#cbe4ae" d="M0 86Q83 104 204 54T380 45V180H0Z"/>
+<path fill="#daedbc" d="M0 75Q72 44 201 83T380 70V180H0Z"/>
+<path opacity=".53" fill="none" stroke="#fffef2" stroke-width="2" d="M0 102Q70 66 184 100T380 95M0 116Q72 79 177 111T380 107M0 133Q70 93 170 123T380 121"/>
+</svg>
+<button class="trail" onclick="switchView('viewTask')" aria-label="查看今日任務">
+<svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true">
+<path d="M20 42Q72 7 124 38T228 31Q250 12 280 23" stroke="#fff7d7" stroke-width="14" fill="none"/>
+<path d="M20 42Q72 7 124 38T228 31Q250 12 280 23" stroke="#c59855" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 6" fill="none"/></svg>
+<span style="left:6.67%;top:60.0%">1</span><span style="left:24.00%;top:34.3%">2</span><span style="left:41.33%;top:54.3%">3</span><span style="left:58.67%;top:74.3%">4</span><span style="left:76.00%;top:44.3%">5</span><span style="left:93.33%;top:32.9%">6</span>
+</button>
+<div class="farm-draw">
+<div><strong>農場扭蛋機</strong><small>抽獎券 <b id="homeTicketCount">0</b> 張</small>
+<button id="gachaButton" onclick="drawLotteryCharacter()">立即抽獎</button></div>
+<button class="all-draws" onclick="switchView('viewGallery')"><img src="assets/images/home/gacha/machine.png" alt="">查看扭蛋圖鑑 ›</button>
+</div>
 <div id="lotteryResult" role="status"></div>
-<button class="all-draws" onclick="switchView('viewGallery')">查看扭蛋圖鑑 ›</button>
+</section>
 </main>
 </div>
 <svg class="gacha-svg-machine" viewBox="0 0 240 330" xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;">
@@ -6940,7 +6954,10 @@ function renderHomeWidgets() {
     { name:'巡視農場',        done: !!state.manual['巡視農場'], auto: false },
   ];
   const done = taskDefs.filter(t => t.done).length;
-  document.getElementById('farmProgress').value = done;
+  document.querySelectorAll('.trail span').forEach((step,i)=>{
+    step.classList.toggle('done',i<done);
+    step.innerHTML=i<done?'<svg viewBox="0 0 20 20"><path d="M4 10l4 4 8-9" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>':String(i+1);
+  });
   document.getElementById('homeRingText').textContent = done + '/' + taskDefs.length;
   document.getElementById('dailyHint').textContent = localStorage.getItem('skysef_ticket_task_date') === today
     ? '今日已領取 1 張抽獎券' : done === taskDefs.length ? '今日任務全部完成' : '再完成 ' + (taskDefs.length - done) + ' 項任務，獲得 1 張抽獎券';
