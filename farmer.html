@@ -4332,6 +4332,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 </style>
 <link rel="stylesheet" href="css/atlas.css?v=20260917">
+<style>
+/* Size the illustration to the viewport even when the full album spans many screens. */
+body:has(#viewGallery.active) { background-image:none; }
+#viewGallery.view-screen.active {
+  background:transparent !important;
+  isolation:isolate;
+}
+#viewGallery.active::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background:#dff2cf url("assets/images/atlas/atlas-full-page-bg.png") center top / cover no-repeat;
+}
+#viewGallery.active::before {
+  background-position: 69% min(0px, calc(112px - 13vw));
+}
+</style>
 </head>
 <body>
 
